@@ -1,0 +1,432 @@
+<meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raw Vision Project – VideoSelfie 360 &amp; Servizi Foto/Video</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #0b0b0f;
+      --card: #12121a;
+      --text: #f6f6f7;
+      --muted: #b9b9c1;
+      --brand: #FF6B35;
+      --brand-2: #FFA630;
+      --accent: #FF3864;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.45);
+      --maxw: 1180px;
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--text); font-family:'Outfit', sans-serif; line-height:1.6; }
+    a { color:inherit; text-decoration:none; transition:var(--transition); }
+    img { max-width:100%; height:auto; display:block; }
+    
+    /* Layout */
+    .container { width:100%; max-width:var(--maxw); margin:0 auto; padding:0 20px; }
+    .section { padding:80px 0; }
+    .section-title { font-size:clamp(28px, 4vw, 42px); margin-bottom:40px; text-align:center; position:relative; }
+    .section-title:after { content:''; display:block; width:80px; height:4px; background:linear-gradient(90deg, var(--brand), var(--brand-2)); margin:20px auto 0; border-radius:2px; }
+    
+    /* Header */
+    header { position:sticky; top:0; background:rgba(11,11,15,.8); backdrop-filter:blur(12px); padding:14px 0; z-index:1000; border-bottom:1px solid rgba(255,255,255,0.05); }
+    header .inner { display:flex; justify-content:space-between; align-items:center; }
+    .brand { font-size:24px; font-weight:700; background:linear-gradient(90deg, var(--brand), var(--brand-2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    
+    /* Buttons */
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:14px 28px; border-radius:999px; background:linear-gradient(90deg,var(--brand),var(--brand-2)); color:#fff; font-weight:600; border:none; cursor:pointer; transition:var(--transition); box-shadow:0 4px 15px rgba(255, 107, 53, 0.3); }
+    .btn:hover { transform:translateY(-3px); box-shadow:0 6px 20px rgba(255, 107, 53, 0.4); }
+    .btn-outline { background:transparent; border:2px solid var(--brand); color:var(--text); box-shadow:none; }
+    .btn-outline:hover { background:var(--brand); color:#fff; }
+    
+    /* Hero Section */
+    .hero { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; padding:100px 0; }
+    .hero-content { position:relative; z-index:2; }
+    .hero h1 { font-size:clamp(36px,5vw,62px); margin-bottom:20px; line-height:1.2; }
+    .hero p { color:var(--muted); font-size:18px; margin-bottom:30px; max-width:500px; }
+    .hero-image { position:relative; }
+    .hero-image img { border-radius:var(--radius); box-shadow:var(--shadow); animation:float 6s ease-in-out infinite; }
+    @keyframes float {
+      0%, 100% { transform:translateY(0); }
+      50% { transform:translateY(-20px); }
+    }
+    
+    /* Cards */
+    .cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:30px; margin:60px 0; }
+    .card { background:var(--card); border-radius:var(--radius); padding:32px; box-shadow:var(--shadow); transition:var(--transition); border:1px solid rgba(255,255,255,0.05); position:relative; overflow:hidden; }
+    .card:hover { transform:translateY(-10px); border-color:var(--brand); }
+    .card.featured:before { content:'POPOLARE'; position:absolute; top:15px; right:-30px; background:var(--accent); color:var(--bg); padding:4px 30px; font-size:12px; font-weight:700; transform:rotate(45deg); }
+    .card h3 { font-size:22px; margin-bottom:15px; }
+    .price { font-size:32px; font-weight:700; margin:15px 0; background:linear-gradient(90deg, var(--brand), var(--brand-2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .card ul { list-style:none; margin:25px 0; }
+    .card li { margin-bottom:12px; padding-left:25px; position:relative; }
+    .card li:before { content:'✓'; position:absolute; left:0; color:var(--accent); }
+    
+    /* Features */
+    .features { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:30px; margin:60px 0; }
+    .feature { text-align:center; padding:30px; }
+    .feature-icon { font-size:40px; margin-bottom:20px; color:var(--brand); }
+    .feature h3 { margin-bottom:15px; }
+    .feature p { color:var(--muted); }
+    
+    /* Gallery */
+    .gallery { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:20px; margin:60px 0; }
+    .gallery-item { border-radius:var(--radius); overflow:hidden; position:relative; aspect-ratio:1; }
+    .gallery-item img { width:100%; height:100%; object-fit:cover; transition:var(--transition); }
+    .gallery-item:hover img { transform:scale(1.05); }
+    
+    /* CTA */
+    .cta { background:linear-gradient(135deg, var(--card), var(--bg)); border-radius:var(--radius); padding:60px; text-align:center; box-shadow:var(--shadow); margin:80px 0; position:relative; overflow:hidden; }
+    .cta:before { content:''; position:absolute; top:-50px; right:-50px; width:200px; height:200px; background:radial-gradient(circle, rgba(255,107,53,0.2) 0%, rgba(255,107,53,0) 70%); }
+    .cta h2 { font-size:32px; margin-bottom:20px; }
+    .cta p { color:var(--muted); max-width:600px; margin:0 auto 30px; }
+    
+    /* FAQ */
+    .faq { max-width:800px; margin:60px auto; }
+    .faq-item { margin-bottom:15px; border:1px solid rgba(255,255,255,0.1); border-radius:var(--radius); overflow:hidden; }
+    .faq-question { width:100%; padding:20px; text-align:left; background:var(--card); border:none; color:var(--text); font-size:18px; font-weight:600; cursor:pointer; display:flex; justify-content:space-between; align-items:center; }
+    .faq-question:after { content:'+'; font-size:24px; }
+    .faq-question.active:after { content:'-'; }
+    .faq-answer { padding:0 20px; max-height:0; overflow:hidden; transition:max-height 0.3s ease, padding 0.3s ease; background:rgba(0,0,0,0.2); }
+    .faq-question.active + .faq-answer { padding:20px; max-height:500px; }
+    
+    /* Footer */
+    footer { background:var(--card); padding:60px 0 30px; }
+    .footer-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:40px; margin-bottom:40px; }
+    .footer-logo { font-size:24px; font-weight:700; margin-bottom:20px; }
+    .footer-links h3 { margin-bottom:20px; font-size:18px; }
+    .footer-links ul { list-style:none; }
+    .footer-links li { margin-bottom:12px; }
+    .footer-links a { color:var(--muted); }
+    .footer-links a:hover { color:var(--brand); }
+    .social-links { display:flex; gap:15px; margin-top:20px; }
+    .social-links a { display:flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,0.05); color:var(--text); transition:var(--transition); }
+    .social-links a:hover { background:var(--brand); transform:translateY(-3px); }
+    .copyright { text-align:center; padding-top:30px; border-top:1px solid rgba(255,255,255,0.05); color:var(--muted); font-size:14px; }
+    
+    /* Responsive */
+    @media(max-width:980px){ 
+      .hero { grid-template-columns:1fr; padding:60px 0; text-align:center; }
+      .hero p { max-width:100%; }
+      .hero-image { order:-1; }
+      .cta { padding:40px 20px; }
+    }
+    @media(max-width:768px){ 
+      .section { padding:60px 0; }
+      .card.featured:before { top:10px; right:-35px; font-size:10px; padding:3px 35px; }
+    }
+  </style>
+
+
+  <!-- Header -->
+  <header>
+    <div class="container inner">
+      <div class="brand">Raw Vision Project</div>
+      <nav>
+        <a href="#prenota" class="btn">Prenota Ora</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero container">
+    <div class="hero-content">
+      <h1>VideoSelfie 360° per Eventi Indimenticabili</h1>
+      <p>Trasforma il tuo evento con la nostra pedana 360° professionale. Video illimitati, personalizzazione completa e condivisione istantanea per un'esperienza unica.</p>
+      <div style="display:flex; gap:15px; margin-top:30px;">
+        <a href="#prenota" class="btn">Prenota ora</a>
+        <a href="#pacchetti" class="btn btn-outline">Scopri i pacchetti</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://drive.google.com/thumbnail?id=1nT64p2krEX0kQz9UgaTTnl0X56WbbbNz&amp;sz=w1000" alt=" alt=" videoselfie="" 360="" in="" azione"="">
+    </div>
+  </section>
+
+  <!-- Pacchetti -->
+  <section id="pacchetti" class="section">
+    <div class="container">
+      <h2 class="section-title">I Nostri Pacchetti VideoSelfie 360°</h2>
+      <p style="text-align:center; max-width:700px; margin:0 auto 40px; color:var(--muted);">Tutti i pacchetti includono: allestimento completo con paletti Vevor, personalizzazione video, musica, cornice digitale, video illimitati durante le ore di servizio e condivisione istantanea.</p>
+      
+      <div class="cards">
+        <!-- Pacchetto 2 ore -->
+        <div class="card">
+          <h3>Pacchetto 2 Ore</h3>
+          <p class="price">€250</p>
+          <p>2 ore di servizio completo</p>
+          <ul>
+            <li>Video illimitati durante il servizio</li>
+            <li>Personalizzazione completa del video</li>
+            <li>Cornice digitale personalizzata</li>
+            <li>Musica a scelta</li>
+            <li>Condivisione istantanea dal macchinario</li>
+            <li>Link cloud per il download</li>
+          </ul>
+          <a href="https://wa.me/message/S6SA33WWWGQPH1" class="btn" style="width:100%; margin-top:20px;">Scegli questo</a>
+        </div>
+        
+        <!-- Pacchetto 3 ore -->
+        <div class="card featured">
+          <h3>Pacchetto 3 Ore</h3>
+          <p class="price">€300</p>
+          <p>3 ore di servizio completo</p>
+          <ul>
+            <li>Video illimitati durante il servizio</li>
+            <li>Personalizzazione completa del video</li>
+            <li>Cornice digitale personalizzata</li>
+            <li>Musica a scelta</li>
+            <li>Condivisione istantanea dal macchinario</li>
+            <li>Link cloud per il download</li>
+            <li>Opzioni di personalizzazione avanzate</li>
+          </ul>
+          <a href="https://wa.me/message/S6SA33WWWGQPH1" class="btn" style="width:100%; margin-top:20px;">Scegli questo</a>
+        </div>
+        
+        <!-- Pacchetto 4 ore -->
+        <div class="card">
+          <h3>Pacchetto 4 Ore</h3>
+          <p class="price">€400</p>
+          <p>4 ore di servizio completo</p>
+          <ul>
+            <li>Video illimitati durante il servizio</li>
+            <li>Personalizzazione completa del video</li>
+            <li>Cornice digitale personalizzata</li>
+            <li>Musica a scelta</li>
+            <li>Condivisione istantanea dal macchinario</li>
+            <li>Link cloud per il download</li>
+            <li>Massima personalizzazione</li>
+            <li>Priorità nelle prenotazioni</li>
+          </ul>
+          <a href="https://wa.me/message/S6SA33WWWGQPH1" class="btn" style="width:100%; margin-top:20px;">Scegli questo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Per quali eventi -->
+  <section class="section" style="background:var(--card);">
+    <div class="container">
+      <h2 class="section-title">Per Quali Eventi è Perfetto?</h2>
+      
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon"><i class="fas fa-glass-cheers"></i></div>
+          <h3>Matrimoni</h3>
+          <p>Rendi unico il tuo giorno speciale con video a 360° che catturano ogni emozione.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon"><i class="fas fa-birthday-cake"></i></div>
+          <h3>Compleanni</h3>
+          <p>Regala un'esperienza indimenticabile al festeggiato e agli invitati.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon"><i class="fas fa-building"></i></div>
+          <h3>Eventi Aziendali</h3>
+          <p>Innovazione e tecnologia per impressionare clienti e dipendenti.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon"><i class="fas fa-music"></i></div>
+          <h3>Feste Private</h3>
+          <p>Divertimento garantito con video dinamici e condivisibili in tempo reale.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galleria -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">La nostra attrezzatura</h2>
+      
+      <div class="gallery">
+        <div class="gallery-item">
+          <img src="https://drive.google.com/thumbnail?id=14bVTdeqUPPutzDCnIusNyrashPv9E90B&amp;sz=w1000" alt="Attrezzatura professionale">
+        </div>
+        <div class="gallery-item">
+          <img src="https://drive.google.com/thumbnail?id=1nT64p2krEX0kQz9UgaTTnl0X56WbbbNz&amp;sz=w1000" alt="Setup VideoSelfie 360">
+        </div>
+        <div class="gallery-item">
+          <img src="https://drive.google.com/thumbnail?id=1xX3sPxJyEFYTJQ54qNnFqlEmpGr122MQ&amp;sz=w1000" alt="Dettaglio tecnico">
+        </div>
+        <div class="gallery-item">
+          <img src="https://drive.google.com/thumbnail?id=1S13FRUts47Ns4NzSM56nO8PbFdL3vRKj&amp;sz=w1000" alt="Esempio di installazione">
+ </div>
+        <div class="gallery-item">
+          <img src="https://drive.google.com/thumbnail?id=1GU8oPyHcWgwyZJ9i3-UCWlHo_7Oq23H4&amp;sz=w1000" alt="Esempio di installazione">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Servizi aggiuntivi -->
+  <section class="section" style="background:var(--card);">
+    <div class="container">
+      <h2 class="section-title">Altri Servizi</h2>
+      
+      <div class="cards">
+        <div class="card">
+          <h3><i class="fas fa-camera" style="margin-right:10px;"></i> Servizi Fotografici</h3>
+          <p>Fotografia professionale per ogni occasione:</p>
+          <ul>
+            <li>Matrimoni ed eventi</li>
+            <li>Ritratti</li>
+            <li>Servizi commerciali</li>
+            <li>Fotografia prodotto</li>
+          </ul>
+          <a href="https://wa.me/message/S6SA33WWWGQPH1" class="btn btn-outline" style="width:100%; margin-top:20px;">Richiedi info</a>
+        </div>
+        
+        <div class="card">
+          <h3><i class="fas fa-video" style="margin-right:10px;"></i> Servizi Videografici</h3>
+          <p>Video professionali per ogni esigenza:</p>
+          <ul>
+            <li>Video eventi</li>
+            <li>Spot promozionali</li>
+            <li>Contenuti social media</li>
+            <li>Video aziendali</li>
+          </ul>
+          <a href="https://wa.me/message/S6SA33WWWGQPH1" class="btn btn-outline" style="width:100%; margin-top:20px;">Richiedi info</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Domande Frequenti</h2>
+      
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-question">Quanto spazio serve per il VideoSelfie 360°?</button>
+          <div class="faq-answer">
+            <p>Il nostro setup richiede uno spazio minimo di 3x3 metri per garantire la migliore esperienza. Possiamo adattarci a spazi più piccoli con alcune limitazioni.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Quanto tempo ci vuole per l'allestimento?</button>
+          <div class="faq-answer">
+            <p>L'allestimento completo richiede circa 45-60 minuti prima dell'inizio dell'evento. Siamo flessibili e ci adattiamo alle tue esigenze logistiche.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Come vengono consegnati i video finali?</button>
+          <div class="faq-answer">
+            <p>Tutti i video vengono caricati su un cloud privato con link disponibile per il download. La condivisione è istantanea direttamente dal macchinario durante l'evento.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Fornite assistenza durante l'evento?</button>
+          <div class="faq-answer">
+            <p>Sì, un nostro operatore sarà sempre presente per assistere gli ospiti e garantire che tutto funzioni perfettamente durante tutto il servizio.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="prenota" class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="cta">
+        <h2>Prenota il tuo VideoSelfie 360°</h2>
+        <p>Contattaci per verificare la disponibilità o per qualsiasi domanda. Rispondiamo entro poche ore!</p>
+        <div style="display:flex; gap:15px; justify-content:center; flex-wrap:wrap; margin-top:30px;">
+          <a href="https://wa.me/message/S6SA33WWWGQPH1" class="btn" style="background:var(--accent);">
+            <i class="fab fa-whatsapp" style="margin-right:8px;"></i> WhatsApp
+          </a>
+          <a href="tel:+393757474403" class="btn btn-outline">
+            <i class="fas fa-phone" style="margin-right:8px;"></i> Chiamaci
+          </a>
+          <a href="mailto:rawvision02@gmail.com" class="btn btn-outline">
+            <i class="fas fa-envelope" style="margin-right:8px;"></i> Email
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">Raw Vision Project</div>
+          <p style="color:var(--muted); margin-bottom:20px;">Innovazione e creatività per i tuoi eventi speciali.</p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/raw.vision_project" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/@raw.vision_project?_t=ZN-8yvHHcy8GHu&amp;_r=1" target="_blank"><i class="fab fa-tiktok"></i></a>
+            <a href="https://wa.me/message/S6SA33WWWGQPH1" target="_blank"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h3>Servizi</h3>
+          <ul>
+            <li><a href="#pacchetti">VideoSelfie 360°</a></li>
+            <li><a href="#">Servizi Fotografici</a></li>
+            <li><a href="#">Servizi Videografici</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h3>Link Utili</h3>
+          <ul>
+            <li><a href="#pacchetti">Pacchetti</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#prenota">Prenotazioni</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h3>Contatti</h3>
+          <ul>
+            <li><i class="fas fa-phone" style="margin-right:8px;"></i> +39 375 747 4403</li>
+            <li><i class="fas fa-envelope" style="margin-right:8px;"></i> rawvision02@gmail.com</li>
+            <li><i class="fas fa-map-marker-alt" style="margin-right:8px;"></i> Città, Italia</li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        © 2025 Raw Vision Project. Tutti i diritti riservati.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // FAQ Accordion
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => {
+        button.classList.toggle('active');
+      });
+    });
+    
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+    
+    // Animation on scroll
+    document.addEventListener('DOMContentLoaded', () => {
+      const animateOnScroll = (entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate');
+          }
+        });
+      };
+      
+      const observer = new IntersectionObserver(animateOnScroll, {
+        threshold: 0.1
+      });
+      
+      document.querySelectorAll('.card, .feature, .gallery-item').forEach(element => {
+        observer.observe(element);
+      });
+    });
+  </script>
